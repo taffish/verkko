@@ -1,0 +1,48 @@
+[package]
+name = "verkko"
+kind = "tool"
+version = "2.3.2"
+release = 1
+license = "Apache-2.0"
+main = "src/main.taf"
+
+[repository]
+url = "https://github.com/taffish/verkko"
+
+[meta]
+domain = "bio"
+categories = ["genome-assembly", "long-read", "t2t", "haplotype-resolved", "workflow"]
+keywords = ["Verkko", "verkko", "assembly", "T2T", "HiFi", "ONT", "ultralong", "Hi-C", "Pore-C", "Snakemake"]
+description = "Verkko 2.3.2 hybrid long-read genome assembly pipeline for telomere-to-telomere and haplotype-aware assemblies."
+
+[command]
+name = "taf-verkko"
+
+[runtime]
+pipe = true
+command_mode = true
+
+[container]
+image = "ghcr.io/taffish/verkko:2.3.2-r1"
+dockerfile = "docker/Dockerfile"
+build_platforms = "linux/amd64"
+
+[upstream]
+name = "Verkko"
+type = "github"
+repo = "marbl/verkko"
+homepage = "https://github.com/marbl/verkko"
+release_url = "https://github.com/marbl/verkko/releases/tag/v2.3.2"
+downloads = "bioconda::verkko=2.3.2, https://github.com/marbl/verkko/archive/refs/tags/v2.3.2.tar.gz"
+version = "2.3.2"
+license = "Public domain notice / United States Government Work; bundled third-party dependencies have their own licenses"
+citation = "Rautiainen et al. 2023; Antipov et al. 2025"
+doi = "10.1038/s41587-023-01662-6; 10.1101/gr.280383.124"
+watch = "tags"
+strip_prefix = "v"
+
+[smoke]
+backend = "docker"
+timeout = 900
+exist = ["verkko", "taf-verkko-run", "snakemake", "python", "GraphAligner", "mashmap", "winnowmap", "minimap2", "samtools", "bwa", "seqtk", "meryl", "k8", "bash", "bc"]
+test = ["verkko --version 2>&1 | grep -F '2.3.2' >/dev/null && taf-verkko-run --version 2>&1 | grep -F '2.3.2' >/dev/null && verkko --help 2>&1 | grep -F -- '--hifi' >/dev/null && verkko --help 2>&1 | grep -F -- '--snakeopts' >/dev/null && python -c 'import snakemake, networkx, pysam, yaml' && snakemake --version | grep -Fx '7.32.4' >/dev/null && GraphAligner --version >/dev/null && mashmap --version >/dev/null && winnowmap --version 2>&1 | grep -F '2.03' >/dev/null && minimap2 --version | grep -F '2.31' >/dev/null && samtools --version 2>&1 | grep -F 'samtools 1.23.1' >/dev/null && { bwa 2>&1 || true; } | grep -F 'Program: bwa' >/dev/null && { seqtk 2>&1 || true; } | grep -F 'Usage:   seqtk' >/dev/null && { meryl --version 2>&1 || true; } | grep -E 'Meryl|meryl' >/dev/null && { k8 --version 2>&1 || true; } | grep -E 'k8|version' >/dev/null && bc --version | grep -F 'bc' >/dev/null", "tmp=/tmp/taf-verkko-dryrun-$$; rm -rf \"$tmp\"; mkdir -p \"$tmp\"; cd \"$tmp\"; printf '@hifi1\\nACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGT\\n+\\nIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII\\n@hifi2\\nTGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCA\\n+\\nIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII\\n' > hifi.fq && taf-verkko-run -d asm --hifi hifi.fq --snakeopts --dry-run --cores 1 > dryrun.log 2>&1 && test -s asm/verkko.yml && grep -F 'hifi.fq' asm/verkko.yml >/dev/null && grep -E 'Building DAG|Job stats|rule' dryrun.log >/dev/null && cd / && rm -rf \"$tmp\""]

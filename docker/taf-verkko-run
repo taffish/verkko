@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+args=()
+
+while (($# > 0)); do
+    case "$1" in
+        --snakeopts)
+            shift
+            snakeopts="$*"
+            args+=(--snakeopts "$snakeopts")
+            set --
+            ;;
+        --snakeopts=*)
+            snakeopts="${1#--snakeopts=}"
+            shift
+            if (($# > 0)); then
+                snakeopts="$snakeopts $*"
+                set --
+            fi
+            args+=(--snakeopts "$snakeopts")
+            ;;
+        *)
+            args+=("$1")
+            shift
+            ;;
+    esac
+done
+
+verkko "${args[@]}"
