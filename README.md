@@ -8,6 +8,13 @@ Verkko assembles high-accuracy long reads into genome sequences and can resolve 
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+Verkko 2.3.2 runs `verkko` through the default `taf-verkko-run` launcher. This launcher joins everything after `--snakeopts` into a single argument, so that option belongs last.
+
+- `snakemake` manages the assembly workflow. Cluster configuration is site-specific.
+- Bundled mapping and k-mer tools include `GraphAligner`, `mashmap`, `winnowmap`, `minimap2` and `meryl`.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
