@@ -2,9 +2,14 @@
 
 Verkko assembles high-accuracy long reads into genome sequences and can resolve individual haplotypes.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+Verkko is developed by the [Verkko project](https://github.com/marbl/verkko). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `verkko` · `2.3.2-r1` · [Upstream](https://github.com/marbl/verkko) · [TAFFISH Hub](https://taffish.github.io/en/apps/verkko/2.3.2-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `verkko` · `2.3.2-r1`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/verkko/2.3.2-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/verkko) and [GHCR](https://github.com/taffish/verkko/pkgs/container/verkko).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
